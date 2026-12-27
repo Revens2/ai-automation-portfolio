@@ -7,4 +7,6 @@ commande = "python3 scripts/qa_portfolio.py"
 nom = "rendu des pages (bureau et mobile)"
 paquets = ["playwright==1.60.0"]
 commandes = ["playwright install chromium", "python scripts/qa_visual.py"]
+# Les captures ne sont pas conservées ici : inutile de les calculer.
+env = { QA_SKIP_SCREENSHOTS = "1" }
 entrees = ["**/*.html", "assets/**", "scripts/qa_visual.py"]

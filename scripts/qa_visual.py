@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import functools
 import json
+import os
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -89,7 +90,7 @@ with sync_playwright() as p:
                         page.locator(".filter-btn[data-filter='all']").click()
                     else:
                         FAILED.append(f"{rel} @{width}: project filter missing")
-                if rel in SCREENSHOTS and width in (360, 1440):
+                if rel in SCREENSHOTS and width in (360, 1440) and not os.environ.get("QA_SKIP_SCREENSHOTS"):
                     page.evaluate("window.scrollTo(0, 0)")
                     page.wait_for_timeout(80)
                     page.screenshot(path=str(OUT / (rel.replace("/", "_").replace(".html", "") + f"_{width}.png")), full_page=True)
