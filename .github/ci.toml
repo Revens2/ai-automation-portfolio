@@ -1,0 +1,10 @@
+# Réglages de ci-verif : contrôles du site (structure, confidentialité, rendu réel des pages).
+[[etape]]
+nom = "structure et confidentialité du site"
+commande = "python3 scripts/qa_portfolio.py"
+
+[[python]]
+nom = "rendu des pages (bureau et mobile)"
+paquets = ["playwright==1.60.0"]
+commandes = ["playwright install chromium", "python scripts/qa_visual.py"]
+entrees = ["**/*.html", "assets/**", "scripts/qa_visual.py"]
